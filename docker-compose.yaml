@@ -58,19 +58,27 @@ services:
     build: ./mongodb
     image: manojkumar267/mongodb:1.0.0    # docker build -t manojkumar267/mongodb:1.0.0 .
     container_name: mongodb
+    volumes:
+    - mongodb:/data/db
   redis:
     image: redis:7.0     # directly it pulls we don't need to build
     container_name: redis
+    volumes:
+    - redis:/data
   rabbitmq:
     image: rabbitmq:3
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
     container_name: rabbitmq
+    volumes:
+    - rabbitmq:/var/lib/rabbitmq
   mysql:
     build: ./mysql 
     image: manojkumar267/mysql:1.0.0
     container_name: mysql
+    volumes:
+    - mysql:/var/lib/mysql
 
 networks:
   default:
@@ -78,3 +86,8 @@ networks:
     name: roboshop
     external: false # if true, you need to create network manually
     # for all our services our roboshop network will set
+volumes:
+  mongodb:   # docker volume create mongodb
+  redis:
+  mysql:
+  rabbitmq:
