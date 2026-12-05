@@ -55,9 +55,9 @@ services:
     - cart 
     - rabbitmq
   mongodb: 
-    build: ./mongodb
+    build: ./mongodb   # it moves to mongodb directory
     image: manojkumar267/mongodb:1.0.0    # docker build -t manojkumar267/mongodb:1.0.0 .
-    container_name: mongodb
+    container_name: mongodb   # container name
     volumes:
     - mongodb:/data/db
   redis:
@@ -81,7 +81,7 @@ services:
     - mysql:/var/lib/mysql
 
 networks:
-  default:
+  default:    # default represents for all containers this network will apply
     driver: bridge
     name: roboshop
     external: false # if true, you need to create network manually
