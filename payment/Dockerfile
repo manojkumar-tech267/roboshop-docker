@@ -16,7 +16,7 @@ RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
     chown -R roboshop:roboshop /app
 #here we are copying dependencies
 COPY --from=builder /install /usr/local
-COPY --chown=roboshop:roboshop payment.ini *.py requirements.txt .
+COPY --chown=roboshop:roboshop payment.ini *.py requirements.txt /app/
 USER roboshop 
 CMD ["uwsgi","--ini","payment.ini"]
 
